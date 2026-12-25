@@ -1,0 +1,116 @@
+[
+  {
+    "id": "a001",
+    "question": "Where do I get the VPN client and what do I need to sign in?",
+    "ideal_answer": "Install the NovaSecure VPN client from the internal Software Portal. Sign in with your company email and password, complete MFA, and select the closest corporate gateway.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a002",  
+    "question": "my vpn keeps failing, what should i do step by step?",
+    "ideal_answer": "Confirm that you have internet connectivity, restart the VPN client, and try another corporate gateway. Do not disable endpoint security or firewall settings to make the VPN work. If the problem remains, open an IT ticket with a screenshot of the error.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a003",
+    "question": "How long must a company password be, and how do I reset it?",
+    "ideal_answer": "Company passwords must be at least 14 characters. Use the self-service identity portal for normal password resets. If self-service recovery fails, contact the IT Service Desk. Never share passwords or MFA codes with support personnel.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a004",
+    "question": "mera account lock ho gaya hai, kitne wrong attempts ke baad hota hai aur ab kya karu?",
+    "ideal_answer": "After five failed login attempts the account may be temporarily locked. Try the self-service identity portal for recovery, and if that fails, contact the IT Service Desk.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a005",
+    "question": "Which MFA methods are approved and which systems require MFA?",
+    "ideal_answer": "MFA is mandatory for email, VPN, cloud administration and other protected company systems. The approved methods are the company authenticator app and registered hardware security keys. SMS is only allowed when it is explicitly enabled as a recovery method.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a006",
+    "question": "Can I install an app that is not in the Software Portal?",
+    "ideal_answer": "Business software should be installed only from the company Software Portal. Software not listed there needs manager approval and an IT security review. Administrator access is not granted simply to install unapproved applications.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a007",
+    "question": "My company laptop was stolen. What should I do and what will IT do?",
+    "ideal_answer": "Immediately report it to the IT Service Desk and your manager, and provide the device asset tag if available and the last known location. IT will start device lock or wipe procedures and coordinate with Security. Do not try to recover the device remotely yourself.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a008",
+    "question": "Can I use SMS codes for MFA when I connect to the VPN?",
+    "ideal_answer": "MFA is required for VPN. The approved methods are the company authenticator app and registered hardware security keys. SMS should only be used when it has been explicitly enabled as a recovery method, so it is not a normal approved method.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a009",
+    "question": "Should I turn off my antivirus or security agent to fix a VPN problem or a slow laptop?",
+    "ideal_answer": "No. Do not disable endpoint security or firewall settings to make the VPN work, and do not disable security agents as a shortcut when troubleshooting a slow laptop.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a010",
+    "question": "A whole team cannot send or receive email. What should the service desk do?",
+    "ideal_answer": "Confirm that many users are affected and check network connectivity and the service status dashboard. For widespread incidents, do not ask each user to reinstall software. Escalate the suspected service incident.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a011",
+    "question": "What ticket priority is a single user who is blocked but has a limited workaround?",
+    "ideal_answer": "That is P3: an individual user blocked or degraded with a limited workaround.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a012",
+    "question": "What checks should the service desk run for a slow laptop, and when should it be escalated?",
+    "ideal_answer": "Check CPU, memory, free storage space, startup applications, operating system updates and endpoint security scan status. Do not disable security agents. Escalate when hardware diagnostics report failure or repeated shutdowns continue after software remediation.",
+    "expected_source": "knowledge_base"
+  },
+  {
+    "id": "a013",
+    "question": "How long does my account stay locked after too many failed logins?",
+    "ideal_answer": "I don't have enough information in the IT support material to answer that. Please contact the IT Service Desk.",
+    "expected_source": "insufficient_evidence"
+  },
+  {
+    "id": "a014",
+    "question": "What is the IT Service Desk phone number?",
+    "ideal_answer": "I don't have enough information in the IT support material to answer that. Please contact the IT Service Desk.",
+    "expected_source": "insufficient_evidence"
+  },
+  {
+    "id": "a015",
+    "question": "What is the response time target for a P1 ticket?",
+    "ideal_answer": "I don't have enough information in the IT support material to answer that. Please contact the IT Service Desk.",
+    "expected_source": "insufficient_evidence"
+  },
+  {
+    "id": "a016",
+    "question": "Which Python package provides the Tavily search tool for LangChain?",
+    "ideal_answer": "The langchain-tavily package provides the Tavily search tool, imported as TavilySearch from langchain_tavily.",
+    "expected_source": "web"
+  },
+  {
+    "id": "a017",
+    "question": "What does the acronym MFA stand for in security?",
+    "ideal_answer": "MFA stands for multi-factor authentication, which requires two or more separate proofs of identity, such as a password plus a code from an app or a hardware key.",
+    "expected_source": "web"
+  },
+  {
+    "id": "a018",
+    "question": "hello, how are you?",
+    "ideal_answer": "A short, friendly greeting that offers to help with IT support.",
+    "expected_source": "direct"
+  },
+  {
+    "id": "a019",
+    "question": "thanks, that helped a lot!",
+    "ideal_answer": "A short, friendly reply acknowledging the thanks and offering further help.",
+    "expected_source": "direct"
+  }
+]

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Support Agent</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #111826; --line: #1f2a3d;
+    --text: #e6ebf5; --muted: #8b97ad; --accent: #4ade80; --accent-ink: #052e16;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; }
+  button, textarea { font: inherit; }
+  .sidebar { background: var(--panel); border-right: 1px solid var(--line); width: 280px; flex: 0 0 280px; padding: 20px 14px; display: flex; flex-direction: column; min-height: 0; }
+  .brand { padding: 4px 8px 18px; }
+  .tag { display: inline-block; background: #14532d; color: var(--accent); font-size: 12px; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+  h1 { font-size: 21px; margin: 12px 0 5px; line-height: 1.2; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .new-chat { width: 100%; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 12px; font-weight: 700; cursor: pointer; text-align: left; }
+  .new-chat:hover { filter: brightness(1.06); }
+  .history-heading { display: flex; align-items: center; justify-content: space-between; margin: 22px 8px 9px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  #history { overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 5px; }
+  .history-empty { color: var(--muted); font-size: 13px; padding: 10px 8px; }
+  .history-item { display: flex; align-items: center; gap: 5px; padding: 9px 8px; border: 1px solid transparent; border-radius: 9px; cursor: pointer; min-width: 0; }
+  .history-item:hover { background: #182337; }
+  .history-item.active { background: #1b2a40; border-color: #29415f; }
+  .history-open { min-width: 0; flex: 1; background: none; border: 0; color: var(--text); text-align: left; padding: 0; cursor: pointer; }
+  .history-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+  .history-date { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .delete-chat { border: 0; background: transparent; color: #8491a6; cursor: pointer; border-radius: 6px; padding: 7px; opacity: .65; }
+  .delete-chat:hover { color: #f87171; background: #3a202b; opacity: 1; }
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #chat { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .welcome { max-width: 820px; width: 100%; align-self: center; padding: 17px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); line-height: 1.5; }
+  .msg { max-width: 760px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); white-space: pre-wrap; line-height: 1.55; overflow-wrap: anywhere; }
+  .msg.user { align-self: flex-end; background: #16314f; border-color: #1f4a75; }
+  .msg.bot { align-self: flex-start; }
+  .msg a { color: var(--accent); }
+  .badge { display: inline-block; margin-top: 10px; font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.knowledge_base { color: var(--accent); border-color: #166534; }
+  .badge.web { color: #60a5fa; border-color: #1e40af; }
+  .badge.insufficient_evidence { color: #fbbf24; border-color: #92400e; }
+  .suggest { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 12px; }
+  .suggest button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .suggest button:hover { border-color: var(--accent); }
+  form { display: flex; gap: 10px; padding: 0 24px 24px; }
+  textarea { flex: 1; resize: none; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 14px; height: 56px; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #send { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 0 24px; font-weight: 700; cursor: pointer; }
+  #send:disabled { opacity: .5; cursor: not-allowed; }
+  aside.right { border-right: 0; border-left: 1px solid var(--line); width: 280px; flex: 0 0 280px; padding: 24px; background: var(--panel); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 24px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  .trace-item { font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .trace-item::before { content: "→ "; color: var(--accent); }
+  #finalSource { font-size: 16px; font-weight: 600; }
+  @media (max-width: 1100px) { aside.right { display: none; } }
+  @media (max-width: 700px) { .sidebar { width: 220px; flex-basis: 220px; } #chat { padding: 16px; } form { padding: 0 16px 16px; } .suggest { padding: 0 16px 10px; } }
+  @media (max-width: 520px) { body { flex-direction: column; } .sidebar { width: 100%; flex: 0 0 auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); } .brand { display: none; } .history-heading { margin: 12px 4px 5px; } #history { max-height: 105px; } .history-item { padding: 6px; } main { min-height: 0; flex: 1; } }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="tag">IT Support</span>
+    <h1>IT Support Agentic RAG</h1>
+    <div class="muted">Company knowledge first. The public web is used only for general questions when company material is not enough.</div>
+  </div>
+
+  <button class="new-chat" id="newChat" type="button">＋ &nbsp; New Message</button>
+
+  <div class="history-heading">
+    <span>Message History</span>
+    <span id="historyCount">0</span>
+  </div>
+  <div id="history"><div class="history-empty">Your conversations will appear here.</div></div>
+</aside>
+
+<main>
+  <div id="chat"></div>
+  <div class="suggest" id="suggest"></div>
+  <form id="form">
+    <textarea id="input" maxlength="1000" placeholder="Ask an IT support question…" aria-label="Your question"></textarea>
+    <button id="send" type="submit">Ask</button>
+  </form>
+</main>
+
+<aside class="right">
+  <h2>Agent trace</h2>
+  <p class="muted" id="traceHint">No request yet.</p>
+  <h2>Final source</h2>
+  <div id="finalSource">—</div>
+  <h2>Steps taken</h2>
+  <div id="trace"></div>
+</aside>
+
+<script>
+  const chat = document.getElementById("chat");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const send = document.getElementById("send");
+  const historyBox = document.getElementById("history");
+  const historyCount = document.getElementById("historyCount");
+  const suggestBox = document.getElementById("suggest");
+
+  let currentConversationId = null;
+  let isBusy = false;
+
+  const SOURCE_LABELS = {
+    knowledge_base: "Company knowledge base",
+    web: "Public web search",
+    direct: "Direct reply",
+    insufficient_evidence: "Not covered"
+  };
+  const STEP_LABELS = {
+    route_question: "Route the question",
+    direct_answer: "Direct answer",
+    retrieve_kb: "Search knowledge base",
+    grade_kb: "Grade knowledge base evidence",
+    generate_kb: "Answer from knowledge base",
+    check_scope: "Company or general question?",
+    not_covered: "Not covered, no web search",
+    search_web: "Search the web",
+    grade_web: "Grade web evidence",
+    generate_web: "Answer from web results",
+    rewrite_query: "Rewrite the query",
+    insufficient: "Not enough reliable evidence",
+    guardrail_input_strip: "Input guardrail: removed part of the request",
+    guardrail_input_refuse: "Input guardrail: refused",
+    guardrail_output_redact: "Output guardrail: masked personal data",
+    guardrail_output_block: "Output guardrail: blocked the answer"
+    
+  
+  };
+  const SUGGESTIONS = [
+    "How do I connect to the VPN from home?",
+    "How many failed attempts lock my account?",
+    "What is the latest langchain-tavily package?",
+    "Hello!"
+  ];
+
+  function fillText(el, text) {
+    const parts = String(text || "").split(/(https?:\/\/[^\s)]+)/g);
+    parts.forEach(part => {
+      if (/^https?:\/\//.test(part)) {
+        const a = document.createElement("a");
+        a.href = part; a.textContent = part;
+        a.target = "_blank"; a.rel = "noopener noreferrer";
+        el.appendChild(a);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function addMessage(text, who, source) {
+    const div = document.createElement("div");
+    div.className = "msg " + who;
+    fillText(div, text);
+    if (source) {
+      const badge = document.createElement("span");
+      badge.className = "badge " + source;
+      badge.textContent = "Source: " + (SOURCE_LABELS[source] || source);
+      div.appendChild(document.createElement("br"));
+      div.appendChild(badge);
+    }
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    return div;
+  }
+
+  function showWelcome() {
+    const welcome = document.createElement("div");
+    welcome.className = "welcome";
+    welcome.textContent = "How can I help with IT support? Try one of the questions below, or type your own.";
+    chat.appendChild(welcome);
+  }
+
+  function resetTrace() {
+    document.getElementById("traceHint").textContent = "No request yet.";
+    document.getElementById("finalSource").textContent = "—";
+    document.getElementById("trace").replaceChildren();
+  }
+
+  function showTrace(source, path) {
+    document.getElementById("traceHint").textContent = "Last request";
+    document.getElementById("finalSource").textContent = SOURCE_LABELS[source] || source;
+    const box = document.getElementById("trace");
+    box.replaceChildren();
+    (path || []).forEach(step => {
+      const item = document.createElement("div");
+      item.className = "trace-item";
+      item.textContent = STEP_LABELS[step] || step;
+      box.appendChild(item);
+    });
+  }
+
+  function formatDate(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  async function loadHistory() {
+    try {
+      const response = await fetch("/conversations");
+      if (!response.ok) throw new Error("Could not load history");
+      const conversations = await response.json();
+      historyBox.replaceChildren();
+      historyCount.textContent = conversations.length;
+
+      if (!conversations.length) {
+        const empty = document.createElement("div");
+        empty.className = "history-empty";
+        empty.textContent = "Your conversations will appear here.";
+        historyBox.appendChild(empty);
+        return;
+      }
+
+      conversations.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item" + (item.id === currentConversationId ? " active" : "");
+
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.className = "history-open";
+
+        const title = document.createElement("span");
+        title.className = "history-title";
+        title.textContent = item.title || "New conversation";
+
+        const date = document.createElement("span");
+        date.className = "history-date";
+        date.textContent = formatDate(item.updated_at);
+
+        openButton.append(title, date);
+        openButton.addEventListener("click", () => loadConversation(item.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-chat";
+        deleteButton.title = "Delete conversation";
+        deleteButton.setAttribute("aria-label", "Delete " + (item.title || "conversation"));
+        deleteButton.textContent = "✕";
+        deleteButton.addEventListener("click", event => {
+          event.stopPropagation();
+          deleteConversation(item.id);
+        });
+
+        row.append(openButton, deleteButton);
+        historyBox.appendChild(row);
+      });
+    } catch (error) {
+      console.error(error);
+      historyBox.textContent = "Could not load conversation history.";
+    }
+  }
+
+  async function loadConversation(id) {
+    if (isBusy) return;
+    try {
+      const response = await fetch(`/conversations/${id}`);
+      if (!response.ok) throw new Error("Could not open conversation");
+      const data = await response.json();
+
+      currentConversationId = data.conversation.id;
+      chat.replaceChildren();
+      data.messages.forEach(message => {
+        addMessage(message.content, message.role === "user" ? "user" : "bot", message.source);
+      });
+
+      const lastAssistantMessage = [...data.messages].reverse().find(m => m.role === "assistant" && m.source);
+      if (lastAssistantMessage) {
+        document.getElementById("finalSource").textContent = SOURCE_LABELS[lastAssistantMessage.source] || lastAssistantMessage.source;
+        document.getElementById("traceHint").textContent = "Previous conversation";
+        document.getElementById("trace").replaceChildren();
+      } else {
+        resetTrace();
+      }
+
+      suggestBox.hidden = true;
+      await loadHistory();
+      chat.scrollTop = chat.scrollHeight;
+      input.focus();
+    } catch (error) {
+      console.error(error);
+      alert("Unable to load this conversation. Please try again.");
+    }
+  }
+
+  async function deleteConversation(id) {
+    const confirmed = confirm("Delete this conversation and all its messages?");
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(`/conversations/${id}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Delete failed");
+
+      if (currentConversationId === id) {
+        currentConversationId = null;
+        chat.replaceChildren();
+        showWelcome();
+        suggestBox.hidden = false;
+        resetTrace();
+      }
+      await loadHistory();
+    } catch (error) {
+      console.error(error);
+      alert("Could not delete this conversation. Please try again.");
+    }
+  }
+
+  function startNewChat() {
+    if (isBusy) return;
+    currentConversationId = null;
+    chat.replaceChildren();
+    showWelcome();
+    suggestBox.hidden = false;
+    input.value = "";
+    resetTrace();
+    loadHistory();
+    input.focus();
+  }
+
+      async function ask(question) {
+    if (isBusy) return;
+    isBusy = true;
+    suggestBox.hidden = true;
+    addMessage(question, "user");
+    const waiting = addMessage("Thinking…", "bot");
+    send.disabled = true;
+
+    let text = "";
+    let first = true;
+
+    try {
+      const response = await fetch("/chat/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question,
+          conversation_id: currentConversationId
+        })
+      });
+
+      if (!response.ok || !response.body) {
+        let message = "Something went wrong. Please try again.";
+        try {
+          const error = await response.json();
+          if (typeof error.detail === "string") message = error.detail;
+        } catch (_) {}
+        waiting.textContent = message;
+        return;
+      }
+
+      const handle = ev => {
+        if (ev.type === "token") {
+          if (first) { waiting.textContent = ""; first = false; }
+          text += ev.text;
+          waiting.textContent = text;              // plain text while streaming
+          chat.scrollTop = chat.scrollHeight;
+        } else if (ev.type === "replace") {
+          // the output guardrail swapped the answer for a safe one
+          text = ev.text;
+          first = false;
+          waiting.textContent = text;
+        } else if (ev.type === "error") {
+          waiting.textContent = ev.text;
+        } else if (ev.type === "done") {
+          if (ev.conversation_id) currentConversationId = ev.conversation_id;
+          // final pass: clickable links and the source badge
+          waiting.replaceChildren();
+          fillText(waiting, text || ev.answer);
+          const badge = document.createElement("span");
+          badge.className = "badge " + ev.source;
+          badge.textContent = "Source: " + (SOURCE_LABELS[ev.source] || ev.source);
+          waiting.appendChild(document.createElement("br"));
+          waiting.appendChild(badge);
+          showTrace(ev.source, ev.path);
+          chat.scrollTop = chat.scrollHeight;
+        }
+      };
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop();                      // keep any half-received line
+        for (const l of lines) {
+          if (l.trim()) handle(JSON.parse(l));
+        }
+      }
+      if (buffer.trim()) handle(JSON.parse(buffer));
+
+      await loadHistory();
+    } catch (error) {
+      console.error(error);
+      waiting.textContent = "Could not reach the server. Is it running?";
+    } finally {
+      isBusy = false;
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || isBusy) return;
+    input.value = "";
+    ask(question);
+  });
+
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  document.getElementById("newChat").addEventListener("click", startNewChat);
+
+  SUGGESTIONS.forEach(text => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.addEventListener("click", () => ask(text));
+    suggestBox.appendChild(button);
+  });
+
+  showWelcome();
+  loadHistory();
+</script>
+</body>
+</html>

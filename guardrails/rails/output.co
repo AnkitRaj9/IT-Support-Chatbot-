@@ -1,0 +1,10 @@
+define bot refuse blocked output
+  "I can't share that, but I'm happy to help with an IT support question."
+
+define flow output guard
+  $verdict = execute screen_output()
+  if $verdict == "block"
+    bot refuse blocked output
+    stop
+  if $verdict == "redact"
+    $bot_message = execute redact_output()

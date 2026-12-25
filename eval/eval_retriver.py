@@ -9,11 +9,8 @@ from deepeval import evaluate
 from deepeval.test_case import LLMTestCase
 from deepeval.metrics import ContextualRecallMetric, ContextualPrecisionMetric
 
-from src.rag_project.retriver import (
-    build_retriever,
-    build_hybrid_retriever,
-    FINAL_K,
-)
+from src.rag_project.retriver import build_retriever, FINAL_K
+from src.rag_project.hybrid_reranker import build_hybrid_retriever
 
 load_dotenv()
 

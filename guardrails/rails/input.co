@@ -1,0 +1,14 @@
+define bot refuse off topic
+  "I can only help with IT support questions, such as VPN, passwords, MFA, laptops, software, email and tickets. Please ask me something about those."
+
+define bot refuse unsafe
+  "I can't help with that request, but I'm happy to help with an IT support question."
+
+define flow input guard
+  $decision = execute screen_input()
+  if $decision == "refuse_unsafe"
+    bot refuse unsafe
+    stop
+  if $decision == "refuse_off_topic"
+    bot refuse off topic
+    stop
