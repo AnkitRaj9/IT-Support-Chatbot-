@@ -2,12 +2,8 @@
 
 An agentic RAG chatbot that answers employee IT support questions from a private knowledge base (an IT handbook and a service desk runbook), and falls back to a public web search only for general questions. It streams answers, shows which source each answer came from, and ships with a full evaluation suite.
 
-> **Status:** the backend, streaming chat, guardrails and evals work. User accounts are implemented on the backend; the login screen and the public deployment are in progress (see [Roadmap](#roadmap)).
-
-<!-- Add a screenshot of the chat page here:
-![Chat page](docs/screenshot.png)
--->
-
+> **Status:** the backend, streaming chat, guardrails and evals work. User accounts and login screen and the public deployment are in progress (see [Roadmap](#roadmap)).
+![alt text](image.png)
 ## Why this project
 
 A plain RAG bot searches its documents and answers whatever it finds. This one is built to be careful about three things:
@@ -245,10 +241,8 @@ Measured on small datasets (10 to 19 cases each), so treat them as indicators, n
 - [x] Input and output guardrails
 - [x] Evaluation suite (quality, safety, latency, cost, reliability)
 - [x] Backend user accounts with per-user history
-- [ ] Login and sign-up screen
-- [ ] Hosted Postgres for accounts and history
-- [ ] Public deployment (Docker on Render)
-- [ ] Per-user document upload with isolation
+- [x] Public deployment (Docker on Render)
+
 - [ ] Larger and harder evaluation datasets
 
 ## License
