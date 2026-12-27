@@ -1,4 +1,4 @@
-# NovaRetail IT Support Agent
+# IT Support Agent
 
 An agentic RAG chatbot that answers employee IT support questions from a private knowledge base (an IT handbook and a service desk runbook), and falls back to a public web search only for general questions. It streams answers, shows which source each answer came from, and ships with a full evaluation suite.
 
