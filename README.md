@@ -244,7 +244,3 @@ Measured on small datasets (10 to 19 cases each), so treat them as indicators, n
 - [x] Public deployment (Docker on Render)
 
 - [ ] Larger and harder evaluation datasets
-
-## License
-
-Add a license before sharing the code publicly (for example MIT). Until then, all rights are reserved by default.
